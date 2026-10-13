@@ -1,0 +1,17 @@
+{
+  "_fixture_notice": "ТЕСТОВЫЕ ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ. Не являются официальными данными Ценового центра НРД.",
+  "valuation": {
+    "isin": "RU000DEMO002",
+    "name": "Облигация DEMO-BOND-01",
+    "issuer": "ООО «Восток-Финанс» (демо)",
+    "val_date": "2024-10-01",
+    "price": 98.45,
+    "rate": 98.45,
+    "currency_code": "RUB",
+    "yield": 11.2,
+    "method_number": 2,
+    "type": "bond",
+    "acc_int": 12.34,
+    "nominal": 1000
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_fixture_notice": "ТЕСТОВЫЕ ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ. Не являются официальными данными Агрегатора ПИФ НРД.",
+  "latest": {
+    "quote_date": "2024-10-01",
+    "fund_name_short": "Демо-фонд «Баланс»",
+    "isin": "RU000DEMOP01",
+    "unit_price": 1523.45,
+    "net_asset_value": 2450000000,
+    "units_amount": 1608200,
+    "currency": "RUB",
+    "company_name": "ООО УК «Демо Капитал»"
+  },
+  "history": [
+    {
+      "quote_date": "2024-07-01",
+      "unit_price": 1480.1,
+      "net_asset_value": 2300000000
+    },
+    {
+      "quote_date": "2024-08-01",
+      "unit_price": 1495.2,
+      "net_asset_value": 2360000000
+    },
+    {
+      "quote_date": "2024-09-01",
+      "unit_price": 1510.0,
+      "net_asset_value": 2410000000
+    },
+    {
+      "quote_date": "2024-10-01",
+      "unit_price": 1523.45,
+      "net_asset_value": 2450000000
+    }
+  ]
+}

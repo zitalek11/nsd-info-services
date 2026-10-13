@@ -1,0 +1,15 @@
+export const ROUTE_SMOKE = [
+  "/",
+  "/cki",
+  "/valuation",
+  "/pif",
+  "/cki/financial-statements",
+  "/cki/corporate-actions",
+  "/cki/issuer-profile",
+  "/cki/related-parties",
+  "/valuation/fair-value",
+  "/valuation/history",
+  "/valuation/api-fields",
+  "/pif/fund-card",
+  "/pif/quotes",
+];

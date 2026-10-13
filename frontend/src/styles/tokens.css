@@ -1,0 +1,44 @@
+:root {
+  /* Extracted from DES-4222 theme "Московская Биржа" / NSD brand */
+  --nsd-graphite: #33373b;
+  --nsd-graphite-muted: #6b7178;
+  --nsd-red: #ff0508;
+  --nsd-red-soft: #fe938e;
+  --nsd-beige: #e1bd95;
+  --nsd-sand: #eee7dc;
+  --nsd-cream: #fbf7f3;
+  --nsd-white: #ffffff;
+  --nsd-gray-100: #f2f2f2;
+  --nsd-border: #e4e0d8;
+  --nsd-success: #196b24;
+  --nsd-warning: #a15c00;
+  --nsd-danger: #b00005;
+
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --shadow-soft: 0 1px 2px rgba(51, 55, 59, 0.06), 0 8px 24px rgba(51, 55, 59, 0.04);
+  --max-width: 1120px;
+  --header-h: 72px;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--nsd-graphite);
+  background:
+    linear-gradient(180deg, var(--nsd-cream) 0%, var(--nsd-white) 220px, var(--nsd-white) 100%);
+  line-height: 1.45;
+}
+a { color: var(--nsd-graphite); }
+button, input, select { font: inherit; }

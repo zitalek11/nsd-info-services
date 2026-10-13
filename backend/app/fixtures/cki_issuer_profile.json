@@ -1,0 +1,20 @@
+{
+  "_fixture_notice": "ТЕСТОВЫЕ ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ. Не являются официальными данными НРД/ЦКИ.",
+  "company": {
+    "basis_company_id": 900001,
+    "name_short_ru": "АО «Северная Заря»",
+    "name_full_ru": "Акционерное общество «Северная Заря» (демо)",
+    "inn": "7700000001",
+    "ogrn": "1027700000001",
+    "secid": "DEMOA",
+    "nation_name_short_ru": "Россия"
+  },
+  "ratings": [
+    {
+      "agency_name_short_ru": "Демо-агентство",
+      "rating_level_name_short_ru": "A",
+      "rating_date": "2024-03-01",
+      "forecast_name_short_ru": "Стабильный"
+    }
+  ]
+}

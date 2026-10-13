@@ -1,0 +1,28 @@
+{
+  "_fixture_notice": "ТЕСТОВЫЕ ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ. Не являются официальными данными НРД/ЦКИ.",
+  "company": "АО «Северная Заря»",
+  "period": "2024Y",
+  "affiliates": [
+    {
+      "affiliate_name": "ООО «Северная Заря-Холдинг» (демо)",
+      "cause_type_name_short_ru": "Контроль",
+      "capital_part": 75.0,
+      "ordinary_share_part": 75.0,
+      "affiliate_inn": "7700000010"
+    },
+    {
+      "affiliate_name": "АО «Заря-Сервис» (демо)",
+      "cause_type_name_short_ru": "Существенное влияние",
+      "capital_part": 28.5,
+      "ordinary_share_part": 28.5,
+      "affiliate_inn": "7700000011"
+    },
+    {
+      "affiliate_name": "Иванов И.И. (демо)",
+      "cause_type_name_short_ru": "Член органов управления",
+      "capital_part": null,
+      "ordinary_share_part": null,
+      "affiliate_inn": null
+    }
+  ]
+}

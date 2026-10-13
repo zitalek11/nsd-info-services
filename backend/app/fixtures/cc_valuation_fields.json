@@ -1,0 +1,45 @@
+{
+  "_fixture_notice": "Поля подтверждены схемой ValuationNew / ValuationNewAdd OpenAPI NSDDATA.",
+  "fields": [
+    {
+      "name": "isin",
+      "description": "ISIN"
+    },
+    {
+      "name": "val_date",
+      "description": "Дата оценки"
+    },
+    {
+      "name": "price",
+      "description": "Чистая цена в валюте номинала"
+    },
+    {
+      "name": "rate",
+      "description": "Чистая цена в процентах от номинала"
+    },
+    {
+      "name": "yield",
+      "description": "Доходность к погашению или к опциону"
+    },
+    {
+      "name": "method_number",
+      "description": "Номер метода расчета (1-3)"
+    },
+    {
+      "name": "currency_code",
+      "description": "Код валюты инструмента"
+    },
+    {
+      "name": "acc_int",
+      "description": "НКД на дату расчёта"
+    },
+    {
+      "name": "duration",
+      "description": "Дюрация (доп. параметры)"
+    },
+    {
+      "name": "z_spread",
+      "description": "Спред к безрисковой кривой (доп. параметры)"
+    }
+  ]
+}

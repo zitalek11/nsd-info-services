@@ -1,0 +1,27 @@
+{
+  "_fixture_notice": "ТЕСТОВЫЕ ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ. Не являются официальными данными НРД/ЦКИ.",
+  "items": [
+    {
+      "event_type": "Дивиденд",
+      "issuer": "Демо-Эмитент АО «Северная Заря»",
+      "security_name": "Акции обыкновенные DEMOA",
+      "isin": "RU000DEMO001",
+      "record_date": "2024-06-10",
+      "payment_date": "2024-06-25",
+      "amount": 15.5,
+      "currency": "RUB",
+      "source": "DEMO-FIXTURE"
+    },
+    {
+      "event_type": "Купон",
+      "issuer": "Демо-Эмитент ООО «Восток-Финанс»",
+      "security_name": "Облигация DEMO-BOND-01",
+      "isin": "RU000DEMO002",
+      "record_date": "2024-09-01",
+      "payment_date": "2024-09-15",
+      "amount": 42.3,
+      "currency": "RUB",
+      "source": "DEMO-FIXTURE"
+    }
+  ]
+}
