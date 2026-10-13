@@ -5,6 +5,7 @@ export const ROUTE_SMOKE = [
   "/pif",
   "/cki/financial-statements",
   "/cki/corporate-actions",
+  "/cki/payment-calendar",
   "/cki/issuer-profile",
   "/cki/related-parties",
   "/valuation/fair-value",

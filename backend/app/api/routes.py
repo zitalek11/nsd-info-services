@@ -112,16 +112,16 @@ def access_request(product: str | None = None, settings: Settings = Depends(get_
         "valuation": "Ценовой центр",
         "pif": "Агрегатор ПИФ",
     }.get(product or "", product or "")
-    message = "Если хотите попробовать на своих данных — оставьте заявку на тестовый доступ."
+    message = "Если хотите попробовать на своих данных — перейдите на лендинг ЦКИ и оставьте заявку на тестовый доступ."
     url = settings.access_request_url
     email = settings.access_request_email
     if mode == "email":
         message = f"Напишите на {email} — подскажем, как получить тестовый доступ."
         url = f"mailto:{email}?subject=Запрос%20тестового%20доступа%20{product_label}"
     elif mode == "backend_form":
-        configured = False
-        message = "Форма заявки пока в подготовке. Напишите на datasales@nsd.ru."
-        url = None
+        message = "Форма заявки пока в подготовке. Напишите на datasales@nsd.ru или откройте лендинг ЦКИ."
+        url = settings.access_request_url
+        configured = True
     if product_label:
         message = f"{message} Интересующий продукт: {product_label}."
     return AccessRequestInfo(mode=mode, url=url, email=email, configured=configured, message=message)

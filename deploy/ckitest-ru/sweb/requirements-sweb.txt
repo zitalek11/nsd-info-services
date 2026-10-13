@@ -1,0 +1,9 @@
+# Runtime deps for SpaceWeb mod_wsgi (Python 3.11) — no uvicorn/pytest.
+fastapi==0.115.6
+a2wsgi==1.10.10
+httpx==0.28.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+anyio==4.7.0
+starlette==0.41.3

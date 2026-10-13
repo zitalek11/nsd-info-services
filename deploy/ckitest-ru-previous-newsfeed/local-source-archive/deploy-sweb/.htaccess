@@ -1,0 +1,16 @@
+AddHandler cgi-script .py
+AddHandler wsgi-script .wsgi
+Options +ExecCGI -Indexes
+DirectoryIndex index.html
+CGIPassAuth On
+
+RewriteEngine On
+RewriteBase /
+# Shared Apache drops Authorization for CGI/WSGI unless forwarded.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_URI} ^/api
+RewriteRule ^ radar.wsgi [QSA,PT,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

@@ -4,6 +4,7 @@
 |----|-----|---------|-------------------|
 | cki-financial-statements | /cki/financial-statements | ЦКИ | READY (mock) / NOT_CONFIGURED без API |
 | cki-corporate-actions | /cki/corporate-actions | ЦКИ | READY (mock) |
+| cki-payment-calendar | /cki/payment-calendar | ЦКИ | READY (mock) |
 | cki-issuer-profile | /cki/issuer-profile | ЦКИ | READY (mock) |
 | cki-related-parties | /cki/related-parties | ЦКИ | READY (mock) |
 | valuation-fair-value | /valuation/fair-value | Ценовой центр | READY (mock) |

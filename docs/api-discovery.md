@@ -21,7 +21,8 @@
 | Продукт | Сценарий | Метод | Параметры (ключевые) | Поля/схема | Auth | Источник | Статус |
 |---------|----------|-------|----------------------|------------|------|----------|--------|
 | ЦКИ | Финансовая отчётность | `GET /accounting/{accounting_type}/reports` (+ indicators) | companies/secids, periods | list reports | demo/none | cki-openapi | CONFIRMED |
-| ЦКИ | Корпоративные действия | `GET /corp-actions-new/dividends` | securities, date_from/to | dividend CA | demo/none | cki-openapi | CONFIRMED |
+| ЦКИ | Корпоративные действия (КД) | `GET /corp-actions-new/dividends` | securities, date_from/to | dividend CA | demo/none | cki-openapi | CONFIRMED |
+| ЦКИ | Календарь выплат | `GET /calendars/dividends` | securities, begin_date_from/end_date_to | CalendarDividend | demo/none | cki-openapi | CONFIRMED |
 | ЦКИ | Профиль эмитента | `GET /info/companies-extended` + `GET /rating/companies` | companies/secids | CompanyExt, CompanyRating | demo/none | cki-openapi | CONFIRMED |
 | ЦКИ | Связанные лица | `GET /reporting/affiliates/reports` | company, periods | Affiliate* | demo/none | cki-openapi | CONFIRMED |
 | ЦЦ | Оценка инструмента | `GET /api/get/valuationnew` | filter ISIN | ValuationNew | Bearer | nsddata-openapi | CONFIRMED |

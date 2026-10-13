@@ -17,6 +17,7 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="cki/financial-statements" element={<ScenarioPage />} />
         <Route path="cki/corporate-actions" element={<ScenarioPage />} />
+        <Route path="cki/payment-calendar" element={<ScenarioPage />} />
         <Route path="cki/issuer-profile" element={<ScenarioPage />} />
         <Route path="cki/related-parties" element={<ScenarioPage />} />
         <Route path="valuation/fair-value" element={<ScenarioPage />} />

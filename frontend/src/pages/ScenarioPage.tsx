@@ -10,6 +10,7 @@ import { useSalesMode } from "../hooks/useSalesMode";
 const ROUTE_TO_ID: Record<string, string> = {
   "/cki/financial-statements": "cki-financial-statements",
   "/cki/corporate-actions": "cki-corporate-actions",
+  "/cki/payment-calendar": "cki-payment-calendar",
   "/cki/issuer-profile": "cki-issuer-profile",
   "/cki/related-parties": "cki-related-parties",
   "/valuation/fair-value": "valuation-fair-value",
@@ -111,7 +112,10 @@ export function ScenarioPage() {
           <Link className="btn btn-ghost" to={`/${meta.product === "valuation" ? "valuation" : meta.product}`}>
             ← К продукту
           </Link>
-          <StatusPill status={meta.status} />
+          <StatusPill
+            status={meta.status}
+            demo={result ? result.source_mode !== "LIVE" : true}
+          />
         </div>
         <h1>{meta.title}</h1>
         <p className="muted">{meta.description}</p>
@@ -163,7 +167,7 @@ export function ScenarioPage() {
                   if (sales) goStep(3);
                 }}
               >
-                Просмотр данных
+                Данные
               </button>
               <button
                 type="button"
@@ -174,7 +178,7 @@ export function ScenarioPage() {
                   if (sales) goStep(4);
                 }}
               >
-                API-ответ
+                Как получить через API
               </button>
             </div>
           </div>
@@ -247,7 +251,9 @@ export function ScenarioPage() {
         </div>
       )}
 
-      {showBlock(5) && <AccessCta product={meta.product} />}
+      {(showBlock(5) || (!sales && result?.status === "READY")) && (
+        <AccessCta product={meta.product} scenario={meta.id} />
+      )}
 
       {!sales && (
         <div className="panel">
@@ -257,7 +263,10 @@ export function ScenarioPage() {
             <button
               className="btn btn-secondary"
               type="button"
-              onClick={() => navigator.clipboard.writeText(shareUrl)}
+              onClick={() => {
+                navigator.clipboard.writeText(shareUrl);
+                api.track("copy_link", { scenario_id: meta.id });
+              }}
             >
               Скопировать ссылку
             </button>

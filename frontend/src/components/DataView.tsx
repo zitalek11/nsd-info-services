@@ -13,6 +13,7 @@ export function DataView({ view }: { view: any }) {
   if (!view) return null;
   return (
     <div>
+      {view.notice && <p className="muted hint-line">{view.notice}</p>}
       {view.disclaimer && <p className="muted hint-line">{view.disclaimer}</p>}
       {view.title && <h3 style={{ marginTop: 0 }}>{view.title}</h3>}
       {view.subtitle && <p className="muted">{view.subtitle}</p>}

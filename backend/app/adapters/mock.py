@@ -11,6 +11,7 @@ from .base import AdapterResult, ProductAdapter
 SCENARIO_FIXTURES = {
     "cki-financial-statements": ("cki_financial_statements", "/accounting/{accounting_type}/reports"),
     "cki-corporate-actions": ("cki_corporate_actions", "/corp-actions-new/dividends"),
+    "cki-payment-calendar": ("cki_payment_calendar", "/calendars/dividends"),
     "cki-issuer-profile": ("cki_issuer_profile", "/info/companies-extended"),
     "cki-related-parties": ("cki_related_parties", "/reporting/affiliates/reports"),
     "valuation-fair-value": ("cc_fair_value", "/api/get/valuationnew"),
@@ -32,9 +33,13 @@ class MockAdapter(ProductAdapter):
             raise HTTPException(status_code=404, detail="Сценарий не найден")
         fixture_name, path = SCENARIO_FIXTURES[scenario_id]
         data: dict[str, Any] = load_fixture(fixture_name)
-        # Filter corporate actions by security if provided
+        # Filter corporate actions / calendar by security if provided
         if scenario_id == "cki-corporate-actions" and params.get("security"):
             isin = params["security"]
             items = [i for i in data.get("items", []) if i.get("isin") == isin]
             data = {**data, "items": items}
+        if scenario_id == "cki-payment-calendar" and params.get("security"):
+            isin = params["security"]
+            rows = [i for i in data.get("data", []) if i.get("isin") == isin]
+            data = {**data, "data": rows}
         return AdapterResult(raw=data, path=path, query=params, source="MOCK")

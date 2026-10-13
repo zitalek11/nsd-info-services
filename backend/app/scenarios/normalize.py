@@ -36,7 +36,7 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
         items = raw.get("items", raw if isinstance(raw, list) else [])
         return {
             "kind": "table",
-            "title": "Корпоративные действия",
+            "title": "Корпоративные действия (КД)",
             "table": {
                 "columns": [
                     {"key": "event_type", "label": "Событие"},
@@ -51,6 +51,50 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
                 "rows": items,
             },
             "empty": len(items) == 0,
+        }
+
+    if scenario_id == "cki-payment-calendar":
+        if isinstance(raw, dict):
+            items = raw.get("data") or raw.get("items") or []
+        elif isinstance(raw, list):
+            items = raw
+        else:
+            items = []
+        rows = []
+        for item in items if isinstance(items, list) else []:
+            if not isinstance(item, dict):
+                continue
+            rows.append(
+                {
+                    "issuer": item.get("name_short_ru") or item.get("issuer"),
+                    "security_name": item.get("security_name_full_ru") or item.get("security_name"),
+                    "isin": item.get("isin"),
+                    "period": item.get("period_name_short_ru") or item.get("period"),
+                    "ex_dividend_date": item.get("ex_dividend_date_moex") or item.get("ex_dividend_date"),
+                    "payment_date": item.get("nominee_payment_date") or item.get("payment_date"),
+                    "dividend_amount": item.get("dividend_amount") or item.get("amount"),
+                    "status": item.get("status_name_short_ru") or item.get("status"),
+                }
+            )
+        rows.sort(key=lambda r: r.get("payment_date") or r.get("ex_dividend_date") or "")
+        return {
+            "kind": "table",
+            "title": "Календарь выплат",
+            "subtitle": "Дивидендный календарь по выбранному инструменту",
+            "table": {
+                "columns": [
+                    {"key": "payment_date", "label": "Дата выплаты"},
+                    {"key": "ex_dividend_date", "label": "Дата отсечки"},
+                    {"key": "issuer", "label": "Эмитент"},
+                    {"key": "security_name", "label": "Инструмент"},
+                    {"key": "isin", "label": "ISIN"},
+                    {"key": "period", "label": "Период"},
+                    {"key": "dividend_amount", "label": "Дивиденд"},
+                    {"key": "status", "label": "Статус"},
+                ],
+                "rows": rows,
+            },
+            "empty": len(rows) == 0,
         }
 
     if scenario_id == "cki-issuer-profile":

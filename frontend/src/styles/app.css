@@ -30,6 +30,24 @@
   font-size: 14px;
 }
 .nav a:hover, .nav a.active { background: var(--nsd-sand); }
+.site-demo-banner {
+  background: var(--nsd-cream);
+  border-bottom: 1px solid var(--nsd-border);
+  color: var(--nsd-graphite-muted);
+  font-size: 13px;
+  padding: 10px 0;
+}
+.catalog-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.cta-panel {
+  border-color: var(--nsd-beige);
+  background: linear-gradient(180deg, #fff 0%, var(--nsd-cream) 100%);
+}
 .demo-mode-bar {
   background: var(--nsd-graphite);
   color: white;

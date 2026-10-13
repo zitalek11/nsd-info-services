@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Server: nginx/1.31.3
+Date: Tue, 13 Oct 2026 11:56:20 GMT
+Content-Type: text/html
+Content-Length: 591
+Connection: keep-alive
+Keep-Alive: timeout=10
+Vary: Accept-Encoding
+Last-Modified: Tue, 29 Sep 2026 08:50:11 GMT
+ETag: "cdc42-24f-65c9b453b4e24"
+Accept-Ranges: bytes
+

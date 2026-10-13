@@ -3,6 +3,6 @@ def test_access_request(client):
     assert r.status_code == 200
     data = r.json()
     assert data["configured"] is True
-    assert "nsddata.ru" in (data["url"] or "")
+    assert "moex.com/tsentr-korporativnoj-informatsii" in (data["url"] or "")
     assert "ЦКИ" in data["message"]
     assert "тестовый доступ" in data["message"].lower()

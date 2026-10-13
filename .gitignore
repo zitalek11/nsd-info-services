@@ -29,6 +29,10 @@ frontend/dist/
 tmp/
 contracts/
 
+# SpaceWeb FTP package (generated)
+deploy/ckitest-ru/package/
+deploy/ckitest-ru/host-tree/
+
 # logs / cache
 *.log
 .cache/

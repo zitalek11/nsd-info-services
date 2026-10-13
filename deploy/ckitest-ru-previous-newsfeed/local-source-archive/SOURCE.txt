@@ -1,0 +1,2 @@
+Source repo for restore: /Users/manager/Projects/CKI/cki-event-radar
+Matching web/dist assets: index-DSVX4KPk.js index-DbYhCB_N.css (Sep 29 2026)

@@ -1,0 +1,61 @@
+{
+  "data": [
+    {
+      "basis_calendar_id": 91001,
+      "basis_security_id": 81001,
+      "isin": "RU000DEMO001",
+      "security_name_full_ru": "Акции обыкновенные DEMOA",
+      "secid": "DEMOA",
+      "name_short_ru": "АО «Северная Заря»",
+      "period_name_short_ru": "Год",
+      "begin_date": "2024-01-01",
+      "end_date": "2024-12-31",
+      "ex_dividend_date_moex": "2024-06-10",
+      "last_trade_dividend_date_moex": "2024-06-07",
+      "nominee_payment_date": "2024-06-25",
+      "dividend_amount": 15.5,
+      "dividend_paid": 15.5,
+      "dividend_earned": 15.5,
+      "status_name_short_ru": "Актуально",
+      "dividend_source_name_short_ru": "Демо-источник"
+    },
+    {
+      "basis_calendar_id": 91002,
+      "basis_security_id": 81002,
+      "isin": "RU000DEMO002",
+      "security_name_full_ru": "Облигация DEMO-BOND-01",
+      "secid": "DEMOB",
+      "name_short_ru": "ООО «Восток-Финанс»",
+      "period_name_short_ru": "Купон",
+      "begin_date": "2024-07-01",
+      "end_date": "2024-09-30",
+      "ex_dividend_date_moex": null,
+      "last_trade_dividend_date_moex": null,
+      "nominee_payment_date": "2024-09-15",
+      "dividend_amount": 42.3,
+      "dividend_paid": 42.3,
+      "dividend_earned": 42.3,
+      "status_name_short_ru": "Актуально",
+      "dividend_source_name_short_ru": "Демо-источник"
+    },
+    {
+      "basis_calendar_id": 91003,
+      "basis_security_id": 81001,
+      "isin": "RU000DEMO001",
+      "security_name_full_ru": "Акции обыкновенные DEMOA",
+      "secid": "DEMOA",
+      "name_short_ru": "АО «Северная Заря»",
+      "period_name_short_ru": "Полугодие",
+      "begin_date": "2025-01-01",
+      "end_date": "2025-06-30",
+      "ex_dividend_date_moex": "2025-07-15",
+      "last_trade_dividend_date_moex": "2025-07-14",
+      "nominee_payment_date": "2025-07-30",
+      "dividend_amount": 8.2,
+      "dividend_paid": null,
+      "dividend_earned": 8.2,
+      "status_name_short_ru": "Ожидается",
+      "dividend_source_name_short_ru": "Демо-источник"
+    }
+  ]
+}

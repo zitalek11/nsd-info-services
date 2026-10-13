@@ -36,6 +36,7 @@ class CkiAdapter(ProductAdapter):
         mapping = {
             "cki-financial-statements": self._financial,
             "cki-corporate-actions": self._corp_actions,
+            "cki-payment-calendar": self._payment_calendar,
             "cki-issuer-profile": self._issuer_profile,
             "cki-related-parties": self._related,
         }
@@ -57,6 +58,14 @@ class CkiAdapter(ProductAdapter):
 
     async def _corp_actions(self, params: dict[str, str]) -> AdapterResult:
         path = "/corp-actions-new/dividends"
+        query: dict[str, Any] = {"limit": 20}
+        if params.get("security"):
+            query["securities"] = params["security"]
+        data = await self._get_json(self._base_url(), path, query)
+        return AdapterResult(raw=data, path=path, query=query)
+
+    async def _payment_calendar(self, params: dict[str, str]) -> AdapterResult:
+        path = "/calendars/dividends"
         query: dict[str, Any] = {"limit": 20}
         if params.get("security"):
             query["securities"] = params["security"]

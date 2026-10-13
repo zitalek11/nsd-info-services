@@ -1,0 +1,21 @@
+AddHandler cgi-script .py
+AddHandler wsgi-script .wsgi
+Options +ExecCGI -Indexes
+DirectoryIndex index.html
+CGIPassAuth On
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+RewriteEngine On
+RewriteBase /
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_URI} ^/api
+RewriteRule ^ nsd.wsgi [QSA,PT,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

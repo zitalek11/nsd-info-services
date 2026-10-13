@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useSalesMode } from "../hooks/useSalesMode";
 import { api } from "../api/client";
 import { useEffect } from "react";
+import { DemoBanner } from "./DemoBanner";
 
 export function Layout() {
   const { enabled, setEnabled } = useSalesMode();
@@ -23,18 +24,24 @@ export function Layout() {
             </div>
           </Link>
           <nav className="nav" aria-label="Основная навигация">
-            <NavLink to="/cki" className={({ isActive }) => (isActive ? "active keep" : "keep")}>
+            <NavLink to="/cki" end className={({ isActive }) => (isActive ? "active keep" : "keep")}>
               ЦКИ
             </NavLink>
-            <NavLink to="/valuation" className={({ isActive }) => (isActive ? "active keep" : "keep")}>
+            <NavLink
+              to="/valuation"
+              end
+              className={({ isActive }) => (isActive ? "active keep" : "keep")}
+            >
               Ценовой центр
             </NavLink>
-            <NavLink to="/pif" className={({ isActive }) => (isActive ? "active keep" : "keep")}>
+            <NavLink to="/pif" end className={({ isActive }) => (isActive ? "active keep" : "keep")}>
               Агрегатор ПИФ
             </NavLink>
           </nav>
         </div>
       </header>
+
+      {!enabled && <DemoBanner />}
 
       {enabled && (
         <div className="demo-mode-bar" role="status">

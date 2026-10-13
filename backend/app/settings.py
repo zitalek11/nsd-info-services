@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     pif_demo_password: str = ""
     pif_auth_mode: AuthMode = "bearer"
 
-    access_request_url: str = "https://nsddata.ru/"
+    access_request_url: str = "https://www.moex.com/tsentr-korporativnoj-informatsii"
     access_request_email: str = "datasales@nsd.ru"
     access_request_mode: AccessMode = "official_link"
 

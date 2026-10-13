@@ -29,7 +29,7 @@ def test_service_catalog_covers_core_and_extra(client):
 
 def test_all_scenarios_run_successfully(client):
     scenarios = client.get("/api/scenarios").json()
-    assert len(scenarios) >= 9
+    assert len(scenarios) >= 10
     defaults = {
         "cki-financial-statements": {
             "issuer": "DEMOA",
@@ -37,6 +37,7 @@ def test_all_scenarios_run_successfully(client):
             "accounting_type": "msfo",
         },
         "cki-corporate-actions": {"security": "RU000DEMO001"},
+        "cki-payment-calendar": {"security": "RU000DEMO001"},
         "cki-issuer-profile": {"issuer": "DEMOA"},
         "cki-related-parties": {"issuer": "DEMOA", "period": "2024Y"},
         "valuation-fair-value": {"isin": "RU000DEMO002"},

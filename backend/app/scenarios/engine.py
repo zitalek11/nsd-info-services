@@ -132,7 +132,7 @@ class ScenarioEngine:
             isinstance(view.get("table"), dict)
             and not view["table"].get("rows")
             and view.get("kind") == "table"
-            and scenario_id == "cki-corporate-actions"
+            and scenario_id in {"cki-corporate-actions", "cki-payment-calendar"}
         )
 
         api_view = {
