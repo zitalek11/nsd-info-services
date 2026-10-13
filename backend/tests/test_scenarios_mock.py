@@ -8,7 +8,8 @@ def test_run_cki_financial_mock(client):
     assert data["source_mode"] == "MOCK"
     assert data["is_demo_fixture"] is True
     assert data["view"]["table"]["rows"]
-    assert "ТЕСТОВЫЕ" in (data["view"].get("notice") or "")
+    assert not data["view"].get("notice")
+    assert data["is_demo_fixture"] is True
 
 
 def test_reject_unknown_param(client):

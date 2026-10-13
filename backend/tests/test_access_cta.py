@@ -4,4 +4,5 @@ def test_access_request(client):
     data = r.json()
     assert data["configured"] is True
     assert "nsddata.ru" in (data["url"] or "")
-    assert "cki" in data["message"]
+    assert "ЦКИ" in data["message"]
+    assert "тестовый доступ" in data["message"].lower()

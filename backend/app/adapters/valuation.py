@@ -35,7 +35,7 @@ class ValuationAdapter(ProductAdapter):
 
     async def fetch(self, scenario_id: str, params: dict[str, str]) -> AdapterResult:
         if not self.is_configured():
-            raise HTTPException(status_code=503, detail="Демо-API Ценового центра не настроено")
+            raise HTTPException(status_code=503, detail="Подключение к данным Ценового центра ещё не настроено")
         isin = params.get("isin")
         if not isin:
             raise HTTPException(status_code=400, detail="Укажите разрешённый ISIN")

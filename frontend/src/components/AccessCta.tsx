@@ -28,7 +28,7 @@ export function AccessCta({ product }: { product?: string }) {
           </a>
         ) : (
           <button className="btn btn-secondary" type="button" disabled>
-            Запрос доступа ожидает настройки
+            Заявка временно недоступна
           </button>
         )}
         {info.email && (

@@ -39,7 +39,7 @@ export function Layout() {
       {enabled && (
         <div className="demo-mode-bar" role="status">
           <div className="container demo-mode-bar-inner">
-            <span>Режим демонстрации для встречи</span>
+            <span>Режим для встречи</span>
             <button
               type="button"
               className="btn btn-secondary"
@@ -48,7 +48,7 @@ export function Layout() {
                 api.track("sales_mode_off");
               }}
             >
-              Обычный просмотр
+              Закрыть
             </button>
           </div>
         </div>
@@ -61,8 +61,7 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <div className="container">
-          Демонстрационная витрина информационных продуктов НРД. Не является торговой системой и не
-          заменяет полноценный доступ к продуктам. Вопросы: datasales@nsd.ru
+          Витрина для знакомства с информационными сервисами НРД. По подключению: datasales@nsd.ru
         </div>
       </footer>
     </div>

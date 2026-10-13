@@ -107,18 +107,23 @@ async def run_scenario(
 def access_request(product: str | None = None, settings: Settings = Depends(get_settings)):
     mode = settings.access_request_mode
     configured = True
-    message = "Перейдите на официальную форму заявки на тестовый доступ."
+    product_label = {
+        "cki": "ЦКИ",
+        "valuation": "Ценовой центр",
+        "pif": "Агрегатор ПИФ",
+    }.get(product or "", product or "")
+    message = "Если хотите попробовать на своих данных — оставьте заявку на тестовый доступ."
     url = settings.access_request_url
     email = settings.access_request_email
     if mode == "email":
-        message = f"Напишите на {email}, указав интересующий продукт."
-        url = f"mailto:{email}?subject=Запрос%20тестового%20доступа%20{product or ''}"
+        message = f"Напишите на {email} — подскажем, как получить тестовый доступ."
+        url = f"mailto:{email}?subject=Запрос%20тестового%20доступа%20{product_label}"
     elif mode == "backend_form":
         configured = False
-        message = "Серверная форма заявок ожидает настройки процесса обработки."
+        message = "Форма заявки пока в подготовке. Напишите на datasales@nsd.ru."
         url = None
-    if product:
-        message = f"{message} Выбранный продукт: {product}."
+    if product_label:
+        message = f"{message} Интересующий продукт: {product_label}."
     return AccessRequestInfo(mode=mode, url=url, email=email, configured=configured, message=message)
 
 

@@ -31,7 +31,7 @@ class CkiAdapter(ProductAdapter):
 
     async def fetch(self, scenario_id: str, params: dict[str, str]) -> AdapterResult:
         if not self.is_configured():
-            raise HTTPException(status_code=503, detail="Демо-API ЦКИ не настроено")
+            raise HTTPException(status_code=503, detail="Подключение к данным ЦКИ ещё не настроено")
 
         mapping = {
             "cki-financial-statements": self._financial,

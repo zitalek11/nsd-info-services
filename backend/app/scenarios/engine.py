@@ -66,7 +66,7 @@ class ScenarioEngine:
             if p.options and val not in allowed:
                 raise HTTPException(
                     status_code=400,
-                    detail=f"Параметр «{p.label}» вне списка разрешённых демонстрационных значений",
+                    detail=f"Выберите значение из списка для параметра «{p.label}»",
                 )
             clean[p.name] = val
         # reject unknown keys
@@ -87,7 +87,7 @@ class ScenarioEngine:
         use_mock = False
         if prefer_mock or self.settings.force_mock:
             if not self.settings.mock_allowed_safe():
-                raise HTTPException(status_code=403, detail="Mock Mode запрещён в текущей конфигурации")
+                raise HTTPException(status_code=403, detail="Демонстрационный режим сейчас недоступен")
             use_mock = True
         elif not adapter.is_configured():
             if self.settings.mock_allowed():
@@ -98,7 +98,7 @@ class ScenarioEngine:
                     status=ScenarioStatus.NOT_CONFIGURED,
                     source_mode=DataSourceMode.NONE,
                     params=clean,
-                    message="Демо-API не настроено. Укажите URL и credentials на сервере или используйте режим разработки.",
+                    message="Подключение к данным ещё не настроено. После настройки доступов здесь появятся живые данные.",
                 )
 
         mode = "MOCK" if use_mock else "LIVE"
@@ -155,7 +155,7 @@ class ScenarioEngine:
             view=view,
             api_view=api_view,
             is_demo_fixture=source == DataSourceMode.MOCK,
-            message="Нет данных для выбранных параметров" if empty else None,
+            message="По выбранным параметрам данных нет" if empty else None,
         )
         self.cache.set(cache_key, result, ttl=float(self.settings.cache_ttl_seconds))
         return result

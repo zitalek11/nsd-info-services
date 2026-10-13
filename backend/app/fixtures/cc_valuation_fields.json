@@ -1,5 +1,4 @@
 {
-  "_fixture_notice": "Поля подтверждены схемой ValuationNew / ValuationNewAdd OpenAPI NSDDATA.",
   "fields": [
     {
       "name": "isin",

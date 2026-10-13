@@ -62,7 +62,7 @@ SERVICE_CATALOG: list[ServiceCatalogItem] = [
         docs_url=DOCS_NSDDATA,
         demo_status="listed",
         source="OpenAPI NSDDATA · API NSD",
-        notes="Интерактивная демонстрация в MVP не подключена; доступен запрос тестового доступа и документация.",
+        notes="Демо в витрине пока нет — можно открыть документацию или запросить доступ.",
     ),
     ServiceCatalogItem(
         id="disc-nsd",
@@ -72,7 +72,7 @@ SERVICE_CATALOG: list[ServiceCatalogItem] = [
         docs_url=NSDDATA_HOME,
         demo_status="external",
         source="nsddata.ru · продуктовый каталог",
-        notes="Веб-сервис NSDDATA; отдельный интерактивный сценарий в витрине не требуется для MVP.",
+        notes="Открывается на сайте NSDDATA.",
     ),
     ServiceCatalogItem(
         id="getnews",
@@ -141,11 +141,11 @@ SERVICE_CATALOG: list[ServiceCatalogItem] = [
         id="pif-structure",
         title="Структура активов ПИФ",
         group="Фонды",
-        description="Состав активов фонда (подтверждённый метод API).",
+        description="Состав активов фонда.",
         docs_url=DOCS_NSDDATA,
         demo_status="listed",
         source="OpenAPI NSDDATA · /api/v1/pif/fund-structure",
-        notes="Метод подтверждён; отдельный UI-сценарий можно добавить после согласования демо-объектов.",
+        notes="Демо в витрине пока нет — можно открыть документацию или запросить доступ.",
     ),
     ServiceCatalogItem(
         id="references",

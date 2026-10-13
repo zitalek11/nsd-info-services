@@ -11,7 +11,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
                 "kind": "mixed",
                 "title": raw.get("issuer", {}).get("name", "Финансовая отчётность"),
                 "subtitle": f"Период: {params.get('period', raw.get('period', '—'))}",
-                "notice": raw.get("_fixture_notice"),
                 "table": {
                     "columns": [
                         {"key": "name", "label": "Показатель"},
@@ -22,7 +21,7 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
                     "rows": raw.get("indicators", []),
                 },
                 "chart": {
-                    "title": "Динамика выручки и чистой прибыли (демо)",
+                    "title": "Выручка и чистая прибыль",
                     "series": raw.get("series", []),
                     "xKey": "period",
                     "lines": [
@@ -31,19 +30,13 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
                     ],
                 },
             }
-        # live opaque payload → generic table
-        return _generic(raw, notice=None)
+        return _generic(raw)
 
     if scenario_id == "cki-corporate-actions":
         items = raw.get("items", raw if isinstance(raw, list) else [])
-        if isinstance(raw, dict):
-            notice = raw.get("_fixture_notice")
-        else:
-            notice = None
         return {
             "kind": "table",
             "title": "Корпоративные действия",
-            "notice": notice,
             "table": {
                 "columns": [
                     {"key": "event_type", "label": "Событие"},
@@ -64,10 +57,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
         company = raw.get("company") if isinstance(raw, dict) else raw
         if isinstance(company, list):
             company = company[0] if company else {}
-        if isinstance(company, dict) and "company" in company and isinstance(company["company"], (dict, list)):
-            # nested mock already flattened elsewhere
-            pass
-        notice = raw.get("_fixture_notice") if isinstance(raw, dict) else None
         company_obj = raw.get("company", {}) if isinstance(raw, dict) else {}
         ratings = raw.get("ratings", []) if isinstance(raw, dict) else []
         cards = [
@@ -81,7 +70,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
         return {
             "kind": "cards",
             "title": company_obj.get("name_short_ru") or "Профиль эмитента",
-            "notice": notice,
             "cards": cards,
             "table": {
                 "columns": [
@@ -100,7 +88,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
             "kind": "table",
             "title": f"Связанные лица · {raw.get('company', '') if isinstance(raw, dict) else ''}",
             "subtitle": f"Период: {raw.get('period', params.get('period', '—'))}" if isinstance(raw, dict) else None,
-            "notice": raw.get("_fixture_notice") if isinstance(raw, dict) else None,
             "table": {
                 "columns": [
                     {"key": "affiliate_name", "label": "Связанное лицо"},
@@ -117,11 +104,9 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
         val = raw.get("valuation", raw) if isinstance(raw, dict) else (raw[0] if isinstance(raw, list) and raw else {})
         if isinstance(val, list):
             val = val[0] if val else {}
-        notice = raw.get("_fixture_notice") if isinstance(raw, dict) else None
         return {
             "kind": "cards",
             "title": val.get("name") or "Оценка инструмента",
-            "notice": notice,
             "cards": [
                 {"label": "ISIN", "value": val.get("isin")},
                 {"label": "Эмитент", "value": val.get("issuer")},
@@ -134,20 +119,23 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
                 {"label": "НКД", "value": val.get("acc_int")},
                 {"label": "Номинал", "value": val.get("nominal")},
             ],
-            "disclaimer": "Показана оценочная стоимость Ценового центра, а не рыночная котировка биржи.",
+            "disclaimer": "Это оценка Ценового центра, а не биржевая котировка.",
         }
 
     if scenario_id == "valuation-history":
         points = raw.get("points") if isinstance(raw, dict) else raw
         if isinstance(raw, list):
             points = [
-                {"val_date": i.get("val_date") or i.get("est_date"), "price": i.get("price"), "yield": i.get("yield")}
+                {
+                    "val_date": i.get("val_date") or i.get("est_date"),
+                    "price": i.get("price"),
+                    "yield": i.get("yield"),
+                }
                 for i in raw
             ]
         return {
             "kind": "chart",
             "title": f"История оценки · {params.get('isin', raw.get('isin') if isinstance(raw, dict) else '')}",
-            "notice": raw.get("_fixture_notice") if isinstance(raw, dict) else None,
             "chart": {
                 "title": "Оценочная цена",
                 "series": points or [],
@@ -157,7 +145,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
                     {"key": "yield", "label": "Доходность"},
                 ],
             },
-            "disclaimer": "Динамика построена только из значений, возвращённых API (или демо-фикстуры).",
         }
 
     if scenario_id == "valuation-api-fields":
@@ -167,7 +154,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
         return {
             "kind": "table",
             "title": "Поля результата оценки",
-            "notice": raw.get("_fixture_notice") if isinstance(raw, dict) else None,
             "table": {
                 "columns": [
                     {"key": "name", "label": "Поле"},
@@ -184,7 +170,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
         return {
             "kind": "cards",
             "title": fund.get("fund_name_short") or "Карточка фонда",
-            "notice": raw.get("_fixture_notice") if isinstance(raw, dict) else None,
             "cards": [
                 {"label": "Полное название", "value": fund.get("fund_name_full")},
                 {"label": "УК", "value": fund.get("company_name")},
@@ -207,7 +192,6 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
         return {
             "kind": "mixed",
             "title": latest.get("fund_name_short") or "Стоимость пая и СЧА",
-            "notice": raw.get("_fixture_notice") if isinstance(raw, dict) else None,
             "cards": [
                 {"label": "Дата", "value": latest.get("quote_date")},
                 {"label": "Стоимость пая", "value": latest.get("unit_price")},
@@ -227,17 +211,16 @@ def normalize_view(scenario_id: str, raw: Any, params: dict[str, str]) -> dict[s
             },
         }
 
-    return _generic(raw, notice=None)
+    return _generic(raw)
 
 
-def _generic(raw: Any, notice: str | None) -> dict[str, Any]:
+def _generic(raw: Any) -> dict[str, Any]:
     if isinstance(raw, list):
         rows = raw[:50]
         cols = sorted({k for row in rows if isinstance(row, dict) for k in row.keys()})[:12]
         return {
             "kind": "table",
             "title": "Результат",
-            "notice": notice,
             "table": {
                 "columns": [{"key": c, "label": c} for c in cols],
                 "rows": rows,
@@ -248,7 +231,10 @@ def _generic(raw: Any, notice: str | None) -> dict[str, Any]:
         return {
             "kind": "cards",
             "title": "Результат",
-            "notice": notice or raw.get("_fixture_notice"),
-            "cards": [{"label": str(k), "value": v} for k, v in list(raw.items())[:20] if not str(k).startswith("_")],
+            "cards": [
+                {"label": str(k), "value": v}
+                for k, v in list(raw.items())[:20]
+                if not str(k).startswith("_")
+            ],
         }
     return {"kind": "cards", "title": "Результат", "cards": [{"label": "Значение", "value": str(raw)}]}

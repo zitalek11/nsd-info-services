@@ -185,16 +185,17 @@ export function ScenarioPage() {
           {!loading && result && (
             <>
               {result.source_mode === "MOCK" && (
-                <div className="notice mock">
-                  Режим разработки: показаны тестовые демонстрационные данные (Mock Mode). Это не
-                  официальные данные НРД.
-                </div>
+                <div className="notice mock">Пока это демонстрационный пример, не живые данные НРД.</div>
               )}
               {result.status === "NOT_CONFIGURED" && (
-                <div className="state-box">API не настроено. {result.message}</div>
+                <div className="state-box">
+                  {result.message || "Подключение к демо-данным ещё не настроено."}
+                </div>
               )}
               {result.status === "UNAVAILABLE" && (
-                <div className="state-box error">API недоступно. {result.message}</div>
+                <div className="state-box error">
+                  {result.message || "Сейчас не удалось получить данные. Попробуйте позже."}
+                </div>
               )}
               {result.status === "READY" && mode === "data" && showBlock(3) && (
                 <>

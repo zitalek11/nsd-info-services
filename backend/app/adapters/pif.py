@@ -34,7 +34,7 @@ class PifAdapter(ProductAdapter):
 
     async def fetch(self, scenario_id: str, params: dict[str, str]) -> AdapterResult:
         if not self.is_configured():
-            raise HTTPException(status_code=503, detail="Демо-API Агрегатора ПИФ не настроено")
+            raise HTTPException(status_code=503, detail="Подключение к данным Агрегатора ПИФ ещё не настроено")
         fund = params.get("fund")
         if not fund:
             raise HTTPException(status_code=400, detail="Укажите разрешённый фонд")

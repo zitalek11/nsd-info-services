@@ -60,25 +60,25 @@ class ProductAdapter(ABC):
             async with httpx.AsyncClient(timeout=self.settings.http_timeout_seconds) as client:
                 resp = await client.get(url, params=query or {}, headers=self._auth_headers())
         except httpx.TimeoutException as exc:
-            raise HTTPException(status_code=504, detail="Превышено время ожидания ответа API") from exc
+            raise HTTPException(status_code=504, detail="Сервис слишком долго не отвечает. Попробуйте ещё раз.") from exc
         except httpx.HTTPError as exc:
-            raise HTTPException(status_code=502, detail="Ошибка соединения с демо-API") from exc
+            raise HTTPException(status_code=502, detail="Не удалось связаться с источником данных.") from exc
 
         raw = resp.content
         if len(raw) > self.settings.max_response_bytes:
-            raise HTTPException(status_code=502, detail="Ответ API превышает допустимый размер")
+            raise HTTPException(status_code=502, detail="Ответ слишком большой для показа в витрине.")
 
         if resp.status_code in {401, 403}:
-            raise HTTPException(status_code=502, detail="Ошибка авторизации демо-API. Проверьте credentials на сервере.")
+            raise HTTPException(status_code=502, detail="Нет доступа к источнику данных. Проверьте настройки на сервере.")
         if resp.status_code == 404:
-            raise HTTPException(status_code=404, detail="Данные не найдены в демо-API")
+            raise HTTPException(status_code=404, detail="По этому запросу данные не найдены.")
         if resp.status_code >= 400:
-            raise HTTPException(status_code=502, detail=f"Демо-API вернуло ошибку ({resp.status_code})")
+            raise HTTPException(status_code=502, detail="Источник данных вернул ошибку. Попробуйте позже.")
 
         try:
             data = resp.json()
         except ValueError as exc:
-            raise HTTPException(status_code=502, detail="Ответ API не является JSON") from exc
+            raise HTTPException(status_code=502, detail="Источник вернул неожиданный формат ответа.") from exc
         return mask_secrets(data)
 
     @staticmethod

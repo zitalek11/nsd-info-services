@@ -33,7 +33,7 @@ export function HomePage() {
       <section className="section-block">
         <h2 className="section-title">Интерактивные демонстрации</h2>
         <p className="muted section-lead">
-          Три направления с готовыми сценариями: выберите задачу, посмотрите данные и пример API.
+          Выберите направление, посмотрите пример данных и как выглядит ответ API.
         </p>
         <div className="product-grid">
           {products.map((p) => (
@@ -60,8 +60,8 @@ export function HomePage() {
       <section className="section-block">
         <h2 className="section-title">Все информационные сервисы для клиентов</h2>
         <p className="muted section-lead">
-          Полный перечень подтверждённых продуктов НРД. Интерактивные демо отмечены отдельно; по
-          остальным доступны документация и запрос тестового доступа.
+          Что ещё есть у НРД. Где есть демо — можно сразу посмотреть; по остальным — документация и
+          заявка на доступ.
         </p>
         {grouped.map(([group, items]) => (
           <div className="panel" key={group}>
@@ -115,8 +115,8 @@ export function HomePage() {
 
 function StatusBadge({ status }: { status: ServiceCatalogItem["demo_status"] }) {
   const map = {
-    interactive: { cls: "ready", label: "Есть демо" },
-    listed: { cls: "warn", label: "В каталоге" },
+    interactive: { cls: "ready", label: "Можно посмотреть" },
+    listed: { cls: "warn", label: "Документация" },
     external: { cls: "", label: "На сайте NSDDATA" },
   } as const;
   const item = map[status];
