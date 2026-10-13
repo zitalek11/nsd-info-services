@@ -42,9 +42,18 @@ docker compose up --build
 
 См. [docs/demo-api-activation.md](docs/demo-api-activation.md).
 
+## Режим демонстрации для сейлзов
+
+Не выводится обычным посетителям. Откройте сценарий с `?demo=1`:
+
+`http://localhost:5173/cki/financial-statements?demo=1`
+
+Клиенту отправляйте ту же ссылку **без** `?demo=1`.
+
 ## Документация
 
 - [Концепция продукта](docs/product-concept.md)
+- [Каталог клиентских сервисов](docs/service-catalog.md)
 - [Корпоративный дизайн](docs/corporate-design.md)
 - [Discovery API](docs/api-discovery.md)
 - [Пользовательские пути](docs/user-journeys.md)

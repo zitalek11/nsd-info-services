@@ -70,3 +70,15 @@ export interface AccessRequestInfo {
   configured: boolean;
   message: string;
 }
+
+export interface ServiceCatalogItem {
+  id: string;
+  title: string;
+  group: string;
+  description: string;
+  docs_url: string;
+  demo_status: "interactive" | "listed" | "external";
+  demo_route?: string | null;
+  source: string;
+  notes?: string | null;
+}

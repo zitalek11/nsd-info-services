@@ -14,6 +14,7 @@ from ..models.common import (
 )
 from ..scenarios.engine import ScenarioEngine
 from ..scenarios.registry import PRODUCTS, PRODUCT_BY_ID
+from ..scenarios.service_catalog import SERVICE_CATALOG
 from ..security.rate_limit import InMemoryRateLimiter, client_key
 from ..settings import Settings, get_settings
 
@@ -47,6 +48,12 @@ def health(request: Request, settings: Settings = Depends(get_settings), engine:
 @router.get("/products")
 def products():
     return PRODUCTS
+
+
+@router.get("/service-catalog")
+def service_catalog():
+    """Полный каталог клиентских информационных сервисов НРД (не только интерактивные демо)."""
+    return SERVICE_CATALOG
 
 
 @router.get("/products/{product_id}")

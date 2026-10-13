@@ -1,4 +1,10 @@
-import type { AccessRequestInfo, Product, ScenarioMeta, ScenarioRunResult } from "../types";
+import type {
+  AccessRequestInfo,
+  Product,
+  ScenarioMeta,
+  ScenarioRunResult,
+  ServiceCatalogItem,
+} from "../types";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -23,6 +29,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   products: () => request<Product[]>("/api/products"),
+  serviceCatalog: () => request<ServiceCatalogItem[]>("/api/service-catalog"),
   product: (id: string) => request<Product>(`/api/products/${id}`),
   scenarios: (product?: string) =>
     request<ScenarioMeta[]>(product ? `/api/scenarios?product=${product}` : "/api/scenarios"),

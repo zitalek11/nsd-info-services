@@ -32,19 +32,28 @@ export function Layout() {
             <NavLink to="/pif" className={({ isActive }) => (isActive ? "active keep" : "keep")}>
               Агрегатор ПИФ
             </NavLink>
-            <button
-              type="button"
-              className={`sales-toggle ${enabled ? "on" : ""}`}
-              onClick={() => {
-                setEnabled(!enabled);
-                api.track(enabled ? "sales_mode_off" : "sales_mode_on");
-              }}
-            >
-              {enabled ? "Выйти из режима «Показать клиенту»" : "Показать клиенту"}
-            </button>
           </nav>
         </div>
       </header>
+
+      {enabled && (
+        <div className="demo-mode-bar" role="status">
+          <div className="container demo-mode-bar-inner">
+            <span>Режим демонстрации для встречи</span>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => {
+                setEnabled(false);
+                api.track("sales_mode_off");
+              }}
+            >
+              Обычный просмотр
+            </button>
+          </div>
+        </div>
+      )}
+
       <main>
         <div className="container">
           <Outlet />

@@ -53,7 +53,11 @@ export function ScenarioPage() {
   }, [scenarioId, search]);
 
   const shareUrl = useMemo(() => {
+    // Клиентская ссылка без служебных параметров режима демонстрации.
     const url = new URL(window.location.href);
+    url.searchParams.delete("demo");
+    url.searchParams.delete("sales");
+    url.searchParams.delete("step");
     Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
     return url.toString();
   }, [params]);
@@ -115,9 +119,8 @@ export function ScenarioPage() {
 
       {showBlock(1) && (
         <div className="panel">
-          <h2>Задача клиента</h2>
+          <h2>Задача</h2>
           <p>{meta.business_task}</p>
-          <p className="presenter-hint show-for-host">Подсказка ведущему: начните с бизнес-задачи, не с API.</p>
         </div>
       )}
 
@@ -245,20 +248,22 @@ export function ScenarioPage() {
 
       {showBlock(5) && <AccessCta product={meta.product} />}
 
-      <div className="panel">
-        <h3>Прямая ссылка на сценарий</h3>
-        <p className="muted">Сейлз может скопировать ссылку и отправить клиенту.</p>
-        <div className="actions">
-          <button
-            className="btn btn-secondary"
-            type="button"
-            onClick={() => navigator.clipboard.writeText(shareUrl)}
-          >
-            Скопировать ссылку
-          </button>
-          <code style={{ fontSize: 12 }}>{shareUrl}</code>
+      {!sales && (
+        <div className="panel">
+          <h3>Ссылка на эту демонстрацию</h3>
+          <p className="muted">Можно сохранить или отправить коллеге — откроется тот же сценарий.</p>
+          <div className="actions">
+            <button
+              className="btn btn-secondary"
+              type="button"
+              onClick={() => navigator.clipboard.writeText(shareUrl)}
+            >
+              Скопировать ссылку
+            </button>
+            <code style={{ fontSize: 12 }}>{shareUrl}</code>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -30,14 +30,50 @@
   font-size: 14px;
 }
 .nav a:hover, .nav a.active { background: var(--nsd-sand); }
-.nav .sales-toggle {
-  border: 1px solid var(--nsd-border);
-  background: var(--nsd-white);
-  border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  cursor: pointer;
+.demo-mode-bar {
+  background: var(--nsd-graphite);
+  color: white;
+  font-size: 14px;
 }
-.nav .sales-toggle.on { border-color: var(--nsd-red); color: var(--nsd-red); }
+.demo-mode-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+.demo-mode-bar .btn {
+  background: transparent;
+  border-color: rgba(255,255,255,0.35);
+  color: white;
+  padding: 6px 12px;
+}
+.section-block { margin-top: var(--space-6); }
+.section-title { margin: 0 0 8px; font-size: 22px; }
+.section-lead { margin: 0 0 var(--space-4); max-width: 62ch; }
+.catalog-list { display: grid; gap: 0; }
+.catalog-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid var(--nsd-border);
+}
+.catalog-item:first-child { border-top: 0; padding-top: 0; }
+.catalog-item p { margin: 4px 0 0; }
+.catalog-note { font-size: 13px; color: var(--nsd-warning); }
+.catalog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  min-width: 160px;
+}
+@media (max-width: 700px) {
+  .catalog-item { flex-direction: column; }
+  .catalog-actions { align-items: stretch; width: 100%; min-width: 0; }
+}
 
 main { flex: 1; padding: var(--space-6) 0 var(--space-7); }
 .site-footer {
@@ -251,14 +287,6 @@ body.sales-mode .sales-steps { display: flex; }
   cursor: pointer;
 }
 .sales-steps button.active { background: var(--nsd-red); color: white; border-color: var(--nsd-red); }
-.presenter-hint {
-  display: none;
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--nsd-graphite-muted);
-}
-body:not(.sales-mode) .presenter-hint.show-for-host { display: block; }
-
 .status-pill {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 12px; font-weight: 700;
